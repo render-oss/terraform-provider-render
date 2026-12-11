@@ -3,10 +3,10 @@ resource "render_static_site" "example" {
   repo_url      = "https://github.com/render-examples/create-react-app"
   build_command = "npm run build"
 
-  branch         = "master"
-  publish_path   = "dist"
-  root_directory = "web"
-  auto_deploy    = true
+  branch              = "master"
+  publish_path        = "dist"
+  root_directory      = "web"
+  auto_deploy_trigger = "commit"
 
   build_filter = {
     paths = [

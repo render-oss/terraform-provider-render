@@ -199,8 +199,8 @@ func (m autoDeployTriggerDefaultModifier) PlanModifyString(
 var AutoDeployTrigger = schema.StringAttribute{
 	Optional:            true,
 	Computed:            true,
-	Description:         "Sets the Automatic deploy behavior for a Git-based service.",
-	MarkdownDescription: "Sets the Automatic deploy behavior for a Git-based service.",
+	Description:         "Sets the Automatic deploy behavior for a Git-based service. Must be one of commit, checksPass, or off. Defaults to commit.",
+	MarkdownDescription: "Sets the [Automatic deploy](https://render.com/docs/deploys#configuring-auto-deploys) behavior for a Git-based service. Must be one of `commit`, `checksPass`, or `off`. Defaults to `commit`.",
 	Validators: []validator.String{
 		stringvalidator.OneOf(
 			"off",
@@ -247,7 +247,8 @@ var AutoDeploy = schema.BoolAttribute{
 		autoDeployModifier{},
 	},
 	Description:         "Automatic deploy on every push to your repository, or changes to your service settings or environment.",
-	MarkdownDescription: "[Automatic deploy](https://render.com/docs/deploys#automatic-git-deploys) on every push to your repository, or changes to your service settings or environment.",
+	DeprecationMessage:  "Configure auto_deploy_trigger instead",
+	MarkdownDescription: "[Automatic deploy](https://render.com/docs/deploys#automatic-deploys) on every push to your repository, or changes to your service settings or environment.",
 }
 
 var BuildCommand = schema.StringAttribute{

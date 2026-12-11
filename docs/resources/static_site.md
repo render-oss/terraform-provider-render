@@ -18,10 +18,10 @@ resource "render_static_site" "example" {
   repo_url      = "https://github.com/render-examples/create-react-app"
   build_command = "npm run build"
 
-  branch         = "master"
-  publish_path   = "dist"
-  root_directory = "web"
-  auto_deploy    = true
+  branch              = "master"
+  publish_path        = "dist"
+  root_directory      = "web"
+  auto_deploy_trigger = "commit"
 
   build_filter = {
     paths = [
@@ -106,8 +106,8 @@ resource "render_static_site" "example" {
 
 ### Optional
 
-- `auto_deploy` (Boolean) [Automatic deploy](https://render.com/docs/deploys#automatic-git-deploys) on every push to your repository, or changes to your service settings or environment.
-- `auto_deploy_trigger` (String) Sets the Automatic deploy behavior for a Git-based service.
+- `auto_deploy` (Boolean, Deprecated) [Automatic deploy](https://render.com/docs/deploys#automatic-deploys) on every push to your repository, or changes to your service settings or environment.
+- `auto_deploy_trigger` (String) Sets the [Automatic deploy](https://render.com/docs/deploys#configuring-auto-deploys) behavior for a Git-based service. Must be one of `commit`, `checksPass`, or `off`. Defaults to `commit`.
 - `build_filter` (Attributes) Apply [build filters](https://render.com/docs/monorepo-support#build-filters) to configure which changes in your git repository trigger automatic deploys. If you've defined a root directory, you can still define paths outside of the root directory. (see [below for nested schema](#nestedatt--build_filter))
 - `custom_domains` (Attributes Set) Custom domains to associate with the service. (see [below for nested schema](#nestedatt--custom_domains))
 - `env_vars` (Attributes Map) Map of environment variable names to their values. (see [below for nested schema](#nestedatt--env_vars))

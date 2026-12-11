@@ -8,9 +8,9 @@ resource "render_background_worker" "git_example" {
 
   runtime_source = {
     native_runtime = {
-      auto_deploy   = true
-      branch        = "main"
-      build_command = "yarn --frozen-lockfile install"
+      auto_deploy_trigger = "commit"
+      branch              = "main"
+      build_command       = "yarn --frozen-lockfile install"
       build_filter = {
         paths         = ["src/**"]
         ignored_paths = ["src/tests/**"]

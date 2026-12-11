@@ -7,9 +7,9 @@ resource "render_cron_job" "cron-job-example" {
 
   runtime_source = {
     native_runtime = {
-      auto_deploy   = true
-      branch        = "main"
-      build_command = "pip install -r requirements.txt"
+      auto_deploy_trigger = "commit"
+      branch              = "main"
+      build_command       = "pip install -r requirements.txt"
       build_filter = {
         ignored_paths = ["cronjob/tests/**"]
         paths         = ["cronjob/**"]

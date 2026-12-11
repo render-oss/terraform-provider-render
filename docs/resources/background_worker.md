@@ -23,9 +23,9 @@ resource "render_background_worker" "git_example" {
 
   runtime_source = {
     native_runtime = {
-      auto_deploy   = true
-      branch        = "main"
-      build_command = "yarn --frozen-lockfile install"
+      auto_deploy_trigger = "commit"
+      branch              = "main"
+      build_command       = "yarn --frozen-lockfile install"
       build_filter = {
         paths         = ["src/**"]
         ignored_paths = ["src/tests/**"]
@@ -129,8 +129,8 @@ Required:
 
 Optional:
 
-- `auto_deploy` (Boolean) [Automatic deploy](https://render.com/docs/deploys#automatic-git-deploys) on every push to your repository, or changes to your service settings or environment.
-- `auto_deploy_trigger` (String) Sets the Automatic deploy behavior for a Git-based service.
+- `auto_deploy` (Boolean, Deprecated) [Automatic deploy](https://render.com/docs/deploys#automatic-deploys) on every push to your repository, or changes to your service settings or environment.
+- `auto_deploy_trigger` (String) Sets the [Automatic deploy](https://render.com/docs/deploys#configuring-auto-deploys) behavior for a Git-based service. Must be one of `commit`, `checksPass`, or `off`. Defaults to `commit`.
 - `build_filter` (Attributes) Apply [build filters](https://render.com/docs/monorepo-support#build-filters) to configure which changes in your git repository trigger automatic deploys. If you've defined a root directory, you can still define paths outside of the root directory. (see [below for nested schema](#nestedatt--runtime_source--docker--build_filter))
 - `context` (String) [Docker build context directory.](https://docs.docker.com/reference/dockerfile/#usage) This is relative to your repository root. Defaults to the root.
 - `dockerfile_path` (String) Path to your Dockerfile relative to the repository root. This is not relative to your Docker build context. Example: `./subdir/Dockerfile.`
@@ -172,8 +172,8 @@ Required:
 
 Optional:
 
-- `auto_deploy` (Boolean) [Automatic deploy](https://render.com/docs/deploys#automatic-git-deploys) on every push to your repository, or changes to your service settings or environment.
-- `auto_deploy_trigger` (String) Sets the Automatic deploy behavior for a Git-based service.
+- `auto_deploy` (Boolean, Deprecated) [Automatic deploy](https://render.com/docs/deploys#automatic-deploys) on every push to your repository, or changes to your service settings or environment.
+- `auto_deploy_trigger` (String) Sets the [Automatic deploy](https://render.com/docs/deploys#configuring-auto-deploys) behavior for a Git-based service. Must be one of `commit`, `checksPass`, or `off`. Defaults to `commit`.
 - `build_filter` (Attributes) Apply [build filters](https://render.com/docs/monorepo-support#build-filters) to configure which changes in your git repository trigger automatic deploys. If you've defined a root directory, you can still define paths outside of the root directory. (see [below for nested schema](#nestedatt--runtime_source--native_runtime--build_filter))
 
 <a id="nestedatt--runtime_source--native_runtime--build_filter"></a>

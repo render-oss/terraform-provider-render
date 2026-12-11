@@ -21,13 +21,14 @@ var AutoDeploy = schema.BoolAttribute{
 	Computed:            true,
 	Default:             booldefault.StaticBool(true),
 	Description:         "Automatic deploy on every push to your repository, or changes to your service settings or environment.",
-	MarkdownDescription: "[Automatic deploy](https://render.com/docs/deploys#automatic-git-deploys) on every push to your repository, or changes to your service settings or environment.",
+	DeprecationMessage:  "Use auto_deploy_trigger instead",
+	MarkdownDescription: "[Automatic deploy](https://render.com/docs/deploys#automatic-deploys) on every push to your repository, or changes to your service settings or environment.",
 }
 
 var AutoDeployTrigger = schema.StringAttribute{
 	Computed:            true,
-	Description:         "Sets the Automatic deploy behavior for a Git-based service.",
-	MarkdownDescription: "Sets the Automatic deploy behavior for a Git-based service.",
+	Description:         "Sets the Automatic deploy behavior for a Git-based service. One of commit, checksPass, or off.",
+	MarkdownDescription: "Sets the [Automatic deploy](https://render.com/docs/deploys#configuring-auto-deploys) behavior for a Git-based service. One of `commit`, `checksPass`, or `off`.",
 }
 
 var DockerDetails = schema.SingleNestedAttribute{
