@@ -17,7 +17,7 @@ func Schema(ctx context.Context) schema.Schema {
 			"environment_id":        resource.ResourceEnvironmentID,
 			"name":                  resource.ServiceName,
 			"slug":                  resource.Slug,
-			"plan":                  resource.Plan,
+			"plan":                  resource.CronJobPlan,
 			"region":                resource.Region,
 			"root_directory":        resource.RootDirectory,
 			"schedule":              resource.CronJobSchedule,
