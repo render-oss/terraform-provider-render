@@ -7,9 +7,9 @@ resource "render_private_service" "example" {
 
   runtime_source = {
     native_runtime = {
-      auto_deploy   = true
-      branch        = "main"
-      build_command = "npm install"
+      auto_deploy_trigger = "commit"
+      branch              = "main"
+      build_command       = "npm install"
       build_filter = {
         paths         = ["src/**"]
         ignored_paths = ["tests/**"]

@@ -26,8 +26,8 @@ Provides information about a Render Static Site.
 ### Read-Only
 
 - `active_custom_domains` (Attributes Set) All active custom domains associated with the service, including any auto-generated redirect domains. (see [below for nested schema](#nestedatt--active_custom_domains))
-- `auto_deploy` (Boolean) [Automatic deploy](https://render.com/docs/deploys#automatic-git-deploys) on every push to your repository, or changes to your service settings or environment.
-- `auto_deploy_trigger` (String) Sets the Automatic deploy behavior for a Git-based service.
+- `auto_deploy` (Boolean, Deprecated) [Automatic deploy](https://render.com/docs/deploys#automatic-deploys) on every push to your repository, or changes to your service settings or environment.
+- `auto_deploy_trigger` (String) Sets the [Automatic deploy](https://render.com/docs/deploys#configuring-auto-deploys) behavior for a Git-based service. One of `commit`, `checksPass`, or `off`.
 - `branch` (String) Branch to build
 - `build_command` (String) Command to build the service
 - `build_filter` (Attributes) Filter for files and paths to monitor for automatic deploys. Filter paths are absolute. If you've defined a root directory, you can still define paths outside of the root directory. (see [below for nested schema](#nestedatt--build_filter))
