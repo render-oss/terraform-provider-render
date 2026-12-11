@@ -63,6 +63,12 @@ var CronJobSchedule = schema.StringAttribute{
 	Validators:  []validator.String{validators.StringNotEmpty},
 }
 
+var CronJobPlan = schema.StringAttribute{
+	Required:            true,
+	Description:         "Plan to use for the cron job. Must be one of 0.5c-512mb, 1c-2g, 2c-4g, 2c-8g, 2c-16g, 4c-8g, 4c-16g, 4c-32g, 8c-16g, 8c-32g, 8c-64g, or a custom plan.",
+	MarkdownDescription: "Plan to use for the cron job. Must be one of `0.5c-512mb`, `1c-2g`, `2c-4g`, `2c-8g`, `2c-16g`, `4c-8g`, `4c-16g`, `4c-32g`, `8c-16g`, `8c-32g`, `8c-64g`, or a custom plan.",
+}
+
 var Plan = schema.StringAttribute{
 	Required:            true,
 	Description:         "Plan to use for the service. Must be one of starter, standard, pro, pro_plus, pro_max, pro_ultra, or a custom plan.",
