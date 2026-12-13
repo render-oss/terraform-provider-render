@@ -196,3 +196,46 @@ func TestUpdateService(t *testing.T) {
 		assert.False(t, deployCalled, "it should not deploy the service")
 	})
 }
+
+func TestGetLogStreamOverrides(t *testing.T) {
+	get := func(t *testing.T, status int) (any, error) {
+		t.Helper()
+		mockAPI := th.NewMockRenderAPI(map[string]http.HandlerFunc{
+			"/logs/streams/resource/some-service-id": func(w http.ResponseWriter, _ *http.Request) {
+				w.WriteHeader(status)
+				_, _ = w.Write([]byte(`{"message":"forbidden"}`))
+			},
+		})
+		defer mockAPI.Close()
+		c, err := client.NewClientWithResponses(mockAPI.URL)
+		require.NoError(t, err)
+		res, err := common.GetLogStreamOverrides(context.Background(), c, "some-service-id")
+		if res == nil {
+			return nil, err
+		}
+		return res, err
+	}
+
+	t.Run("a 404 means no override", func(t *testing.T) {
+		res, err := get(t, http.StatusNotFound)
+		require.NoError(t, err)
+		assert.Nil(t, res)
+	})
+	t.Run("a 403 means no override", func(t *testing.T) {
+		res, err := get(t, http.StatusForbidden)
+		require.NoError(t, err)
+		assert.Nil(t, res)
+	})
+	t.Run("other errors are still errors", func(t *testing.T) {
+		_, err := get(t, http.StatusInternalServerError)
+		require.Error(t, err)
+	})
+}
+
+func TestForbiddenStaysAnError(t *testing.T) {
+	err := common.Get(func() (*http.Response, error) {
+		return &http.Response{StatusCode: http.StatusForbidden, Body: http.NoBody}, nil
+	}, &struct{}{})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "403")
+}

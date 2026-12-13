@@ -21,6 +21,10 @@ import (
 
 var errNotFound = fmt.Errorf("not found")
 
+// errForbidden marks a 403. Most callers report it like any other error; a few optional reads treat it as
+// "nothing set", because the API key or workspace plan may not cover them.
+var errForbidden = fmt.Errorf("forbidden")
+
 func IsNotFoundErr(err error) bool {
 	return errors.Is(err, errNotFound)
 }
@@ -141,10 +145,14 @@ func do(f func() (*http.Response, error)) (*http.Response, error) {
 		var clientError client.Error
 		err := json.NewDecoder(resp.Body).Decode(&clientError)
 		if err != nil || clientError.Message == nil {
-			return nil, fmt.Errorf("received %d", resp.StatusCode)
+			err = fmt.Errorf("received %d", resp.StatusCode)
+		} else {
+			err = fmt.Errorf("%s", *clientError.Message)
 		}
-
-		return nil, fmt.Errorf("%s", *clientError.Message)
+		if resp.StatusCode == http.StatusForbidden {
+			return nil, fmt.Errorf("%w: %w", errForbidden, err)
+		}
+		return nil, err
 	}
 
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
@@ -329,7 +337,10 @@ func GetLogStreamOverrides(ctx context.Context, apiClient *client.ClientWithResp
 		return apiClient.GetResourceLogStream(ctx, serviceID)
 	}, &res)
 	if err != nil {
-		if errors.Is(err, errNotFound) {
+		// 404: no override. 403: the key or workspace can't read overrides (seen with scoped API keys,
+		// even on Pro workspaces), so there is none this provider could manage either. Failing here
+		// would leave a just-created service on Render but out of state.
+		if errors.Is(err, errNotFound) || errors.Is(err, errForbidden) {
 			return nil, nil
 		}
 		return nil, fmt.Errorf("could not get log stream override for service: %w", err)
