@@ -126,7 +126,7 @@ func do(f func() (*http.Response, error)) (*http.Response, error) {
 	if resp.StatusCode == http.StatusBadRequest {
 		var badRequest client.N400BadRequest
 		err := json.NewDecoder(resp.Body).Decode(&badRequest)
-		if err != nil {
+		if err != nil || badRequest.Message == nil {
 			return nil, fmt.Errorf("bad request")
 		}
 

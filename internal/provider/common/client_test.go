@@ -2,7 +2,9 @@ package common_test
 
 import (
 	"context"
+	"io"
 	"net/http"
+	"strings"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -194,5 +196,29 @@ func TestUpdateService(t *testing.T) {
 		require.NoError(t, err)
 
 		assert.False(t, deployCalled, "it should not deploy the service")
+	})
+}
+
+func TestDoBadRequest(t *testing.T) {
+	badRequest := func(body string) func() (*http.Response, error) {
+		return func() (*http.Response, error) {
+			return &http.Response{
+				StatusCode: http.StatusBadRequest,
+				Body:       io.NopCloser(strings.NewReader(body)),
+			}, nil
+		}
+	}
+
+	t.Run("it returns an error when the message field is missing", func(t *testing.T) {
+		err := common.Delete(badRequest(`{}`))
+		require.EqualError(t, err, "bad request")
+	})
+	t.Run("it returns an error when the message is null", func(t *testing.T) {
+		err := common.Delete(badRequest(`{"message": null}`))
+		require.EqualError(t, err, "bad request")
+	})
+	t.Run("it returns the message when one is provided", func(t *testing.T) {
+		err := common.Delete(badRequest(`{"message": "invalid input"}`))
+		require.EqualError(t, err, "invalid input")
 	})
 }
